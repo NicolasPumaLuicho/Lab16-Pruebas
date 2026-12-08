@@ -1,67 +1,30 @@
-(Deprecated) TO-DO Notes - Code for 5.1-5.3 Testing Codelab
-============================================================================
+# Lab 16 – Pruebas en Android (Testing Basics)
 
-> [!CAUTION]
-> This codelab is deprecated and it will be removed soon.
+Repositorio del Laboratorio 16 del curso de Programación en Móviles (Tecsup).
 
-Code for the Advanced Android Kotlin Testing Codelab 5.1-5.3
+Proyecto base: TO-DO app de los Android Architecture Blueprints, usado en el codelab
+"Advanced Android in Kotlin – Testing Basics".
 
-Introduction
-------------
+## Qué contiene
 
-TO-DO Notes is an app where you to write down tasks to complete. The app displays them in a list.
-You can then mark them as completed or not, filter them and delete them.
+- **Pruebas unitarias** en `app/src/test`:
+  - `StatisticsUtilsTest`: 5 casos para `getActiveAndCompletedStats` (100% activas,
+    100% completadas, mixto 40/60, lista vacía y lista nula).
+  - `TasksViewModelTest`: 2 pruebas del `TasksViewModel` con Robolectric y AndroidX Test
+    (`addNewTask_setsNewTaskEvent`, `getTasksAddViewVisible`).
+  - `LiveDataTestUtil`: utilidad `getOrAwaitValue` para observar `LiveData` en pruebas.
+- **TDD aplicado**: primero se escribieron las pruebas de los casos borde, se comprobó que
+  fallaban (lista vacía lanzaba excepción y lista nula un `NullPointerException`) y luego se
+  corrigió `getActiveAndCompletedStats` para devolver 0/0 en esos casos.
+- **Actualización del entorno**: Gradle 7.6.4, AGP 7.4.2, Kotlin 1.8.22, Room 2.5.2 y
+  compileSdk 34 para que el proyecto (de 2021) compile con JDK 17.
 
-![App main screen, screenshot](screenshot.png)
+## Cómo ejecutar las pruebas
 
-This codelab has four branches, representing different code states:
+```bash
+./gradlew testDebugUnitTest
+```
 
-* [starter_code](https://github.com/googlecodelabs/android-testing/tree/starter_code)
-* [end_codelab_1](https://github.com/googlecodelabs/android-testing/tree/end_codelab_1)
-* [end_codelab_2](https://github.com/googlecodelabs/android-testing/tree/end_codelab_2)
-* [end_codelab_3](https://github.com/googlecodelabs/android-testing/tree/end_codelab_3)
+## Codelab
 
-The codelabs in this series are:
-* [Testing Basics](https://codelabs.developers.google.com/codelabs/advanced-android-kotlin-training-testing-basics)
-* [Introduction to Test Doubles and Dependency Injection](https://codelabs.developers.google.com/codelabs/advanced-android-kotlin-training-testing-test-doubles)
-* [Survey of Testing Topics](https://codelabs.developers.google.com/codelabs/advanced-android-kotlin-training-testing-survey)
-
-
-Pre-requisites
---------------
-
-You should be familiar with:
-
-* The Kotlin programming language, including [Kotlin coroutines](https://developer.android.com/kotlin/coroutines) and their interaction with [Android Jetpack components](https://developer.android.com/topic/libraries/architecture/coroutines).
-* The following core Android Jetpack libraries: [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel),
- [LiveData](https://developer.android.com/topic/libraries/architecture/livedata),
-  [Navigation Component](https://developer.android.com/guide/navigation) and 
-  [Data Binding](https://developer.android.com/topic/libraries/data-binding).
-* Application architecture, following the pattern from the [Guide to app architecture](https://developer.android.com/jetpack/docs/guide) and [Android Fundamentals codelabs](https://developer.android.com/courses/kotlin-android-fundamentals/toc).
-
-
-Getting Started
----------------
-
-1. Download and run the app.
-2. Check out one of the codelabs mentioned above.
-
-License
--------
-
-Copyright 2019 Google, Inc.
-
-Licensed to the Apache Software Foundation (ASF) under one or more contributor
-license agreements.  See the NOTICE file distributed with this work for
-additional information regarding copyright ownership.  The ASF licenses this
-file to you under the Apache License, Version 2.0 (the "License"); you may not
-use this file except in compliance with the License.  You may obtain a copy of
-the License at
-
-  http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
-WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
-License for the specific language governing permissions and limitations under
-the License.
+https://developer.android.com/codelabs/advanced-android-kotlin-training-testing-basics
